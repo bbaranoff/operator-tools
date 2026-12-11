@@ -14,3 +14,9 @@ override_dh_auto_configure:
 
 override_dh_fixperms:
 	dh_fixperms -X/opt/GSM/operator-tools/
+
+# [2026-12-11] osmo-inscription.service (operator-tool-osmo-inscription): installed, never enabled
+# nor started at install - it listens on every interface; osmo-gtk starts it on request.
+override_dh_installsystemd:
+	dh_installsystemd
+	dh_installsystemd -poperator-tool-osmo-inscription --name=osmo-inscription --no-enable --no-start
