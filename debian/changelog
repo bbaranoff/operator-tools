@@ -1,0 +1,7 @@
+operator-tools (0.1+git20261211.0000000~noble1) noble; urgency=medium
+
+  * First package: the tools of osmo-operator (tools/, 91d4998), one package each.
+    10 tools here, into /opt/GSM/operator-tools/tools; 100 held by the modules, selected
+    through their packages. osmo-ppa's ppa.sh rewrites this entry from git at each upload.
+
+ -- bbaranoff <bastienbaranoff@hotmail.fr>  Fri, 11 Dec 2026 11:08:37 +0100

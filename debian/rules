@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+# operator-tools: one package per tool (debian/control and debian/*.install, written by
+# gen-debian.py from tools/ and ELSEWHERE). A tool of tools/ goes into /opt/GSM/operator-tools/tools;
+# a tool a module holds: an empty package that depends on that module's.
+
+%:
+	dh $@
+
+override_dh_auto_clean override_dh_auto_build override_dh_auto_test:
+	@:
+
+override_dh_auto_configure:
+	python3 gen-debian.py --check
+
+override_dh_fixperms:
+	dh_fixperms -X/opt/GSM/operator-tools/

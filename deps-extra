@@ -1,0 +1,2 @@
+# deps-extra - Depends gen-debian.py cannot read in the code, by hand: « package: dep, dep »
+# e.g.  operator-tool-osmo-reglages: python3-yaml
