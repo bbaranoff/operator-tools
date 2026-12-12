@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-db - operator-tool-osmo-db: /opt/GSM/operator-tools/tools/osmo-db.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/operator-tools/tools/osmo-db.py "$@"

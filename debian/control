@@ -110,7 +110,20 @@ Depends: ${misc:Depends},
  operator-tool-vbox-wan-lab,
  operator-tool-vty-connect,
  operator-tool-vty-menu,
- operator-tool-wallpaper-render
+ operator-tool-wallpaper-render,
+ operator-tool-start,
+ operator-tool-launch,
+ operator-tool-magnetite-c139,
+ operator-tool-test-console,
+ operator-tool-check-all,
+ operator-tool-global-check,
+ operator-tool-ss7-check,
+ operator-tool-wan-ss7-check,
+ operator-tool-diag-interstp,
+ operator-tool-diag-stp-operator,
+ operator-tool-annuaire,
+ operator-tool-operator-summary,
+ operator-tool-vty-debug-dump
 Recommends:
  operator-tool-osmo-drivers,
  operator-tool-osmo-extras-install,
@@ -120,11 +133,14 @@ Recommends:
  operator-tool-osmo-pmos-qemu,
  operator-tool-osmo-pmos-setup,
  operator-tool-osmo-pmos,
- operator-tool-osmo-supplements-firstboot
+ operator-tool-osmo-supplements-firstboot,
+ operator-tool-addition
 Description: GSM bench: all the tools of osmo-operator
  Metapackage: every tool of osmo-operator's tools/, one package each
- (operator-tool-<name>). A tool held by a module comes with that module's
- package; the others are installed into /opt/GSM/operator-tools/tools.
+ (operator-tool-<name>), and what the osmo-gtk window runs. A tool held by a
+ module comes with that module's package; the others are installed into
+ /opt/GSM/operator-tools/tools. Each tool is a command in /usr/bin
+ (osmo-<name>).
  operator-full selects them one by one: operator-full tools.
 
 Package: operator-tool-daram-sweep
@@ -134,6 +150,7 @@ Description: GSM bench tool: daram_sweep
  tools/daram_sweep.sh - sweep CALYPSO_BSP_DARAM_ADDR in full mode and compare
  .
  Installed into /opt/GSM/operator-tools/tools/daram_sweep.sh.
+ The command: osmo-daram-sweep.
 
 Package: operator-tool-dsp-dump-diff
 Architecture: all
@@ -142,6 +159,7 @@ Description: GSM bench tool: dsp-dump-diff
  dsp-dump-diff.py - compare a DSP ROM dump made INSIDE the emulation with th...
  .
  Installed into /opt/GSM/operator-tools/tools/dsp-dump-diff.py.
+ The command: osmo-dsp-dump-diff.
 
 Package: operator-tool-dsp-dump-test
 Architecture: all
@@ -150,6 +168,7 @@ Description: GSM bench tool: dsp-dump-test
  dsp-dump-test.sh - THE FULL DSP DUMP, IN THE EMULATION, AGAINST THE REAL ROM.
  .
  Installed into /opt/GSM/operator-tools/tools/dsp-dump-test.sh.
+ The command: osmo-dsp-dump-test.
 
 Package: operator-tool-env-dependances
 Architecture: all
@@ -158,6 +177,7 @@ Description: GSM bench tool: env-dependances
  env-dependances.py - THE ENVIRONMENT VARIABLES OF THE BENCH, IN ONE SQLITE.
  .
  Installed into /opt/GSM/operator-tools/tools/env-dependances.py.
+ The command: osmo-env-dependances.
 
 Package: operator-tool-globals-complet
 Architecture: all
@@ -166,6 +186,7 @@ Description: GSM bench tool: globals-complet
  The TEMPLATES of the web page (web/, served by tools/osmo-reglages.py):
  .
  Installed into /opt/GSM/operator-tools/tools/globals-complet.py.
+ The command: osmo-globals-complet.
 
 Package: operator-tool-osmo-db
 Architecture: all
@@ -174,6 +195,7 @@ Description: GSM bench tool: osmo-db
  osmo-db.py - the SQL base of the bench configuration (SQLite, stdlib only).
  .
  Installed into /opt/GSM/operator-tools/tools/osmo-db.py.
+ The command: osmo-db.
 
 Package: operator-tool-osmo-inscription
 Architecture: all
@@ -182,6 +204,7 @@ Description: GSM bench tool: osmo-inscription
  Inscription des téléphones (appli network_monitoring) : code d'invitation -...
  .
  Installed into /opt/GSM/operator-tools/tools/osmo-inscription.py.
+ The command: osmo-inscription.
 
 Package: operator-tool-osmo-reglages
 Architecture: all
@@ -190,6 +213,7 @@ Description: GSM bench tool: osmo-reglages
  Web page to configure the Osmocom stack of the bench.
  .
  Installed into /opt/GSM/operator-tools/tools/osmo-reglages.py.
+ The command: osmo-reglages.
 
 Package: operator-tool-osmo-suite
 Architecture: all
@@ -198,6 +222,7 @@ Description: GSM bench tool: osmo-suite
  ~/suite - LA SUITE : ce qu il reste a faire sur ce poste, fait dans l ordre.
  .
  Installed into /opt/GSM/operator-tools/tools/osmo-suite.sh.
+ The command: osmo-suite.
 
 Package: operator-tool-start-config
 Architecture: all
@@ -206,6 +231,7 @@ Description: GSM bench tool: start-config
  tools/start-config.sh - from the start .config (start.sh --configure) to st...
  .
  Installed into /opt/GSM/operator-tools/tools/start-config.sh.
+ The command: osmo-start-config.
 
 Package: operator-tool-ic-gtk
 Architecture: all
@@ -219,105 +245,105 @@ Architecture: all
 Depends: ${misc:Depends}, osmo-banc-dongle
 Description: GSM bench tool: at-cmd (in the module dongle)
  Selects the tool at-cmd, held by the module dongle: /opt/GSM/dongle/tools/at-cmd.py.
- This package installs nothing itself; it depends on osmo-banc-dongle.
+ Its command: osmo-at-cmd (it runs the module's file); the tool itself comes with osmo-banc-dongle.
 
 Package: operator-tool-conky-osmo-status
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: conky-osmo-status (in the module desktop)
  Selects the tool conky-osmo-status, held by the module desktop: /opt/GSM/desktop/tools/conky-osmo-status.sh.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: conky-osmo-status (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-console-font-katakana
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: console-font-katakana (in the module desktop)
  Selects the tool console-font-katakana, held by the module desktop: /opt/GSM/desktop/tools/console-font-katakana.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-console-font-katakana (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-dockerfile-to-install-md
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-doc
 Description: GSM bench tool: dockerfile-to-install-md (in the module doc)
  Selects the tool dockerfile-to-install-md, held by the module doc: /opt/GSM/doc/tools/dockerfile-to-install-md.sh.
- This package installs nothing itself; it depends on osmo-banc-doc.
+ Its command: osmo-dockerfile-to-install-md (it runs the module's file); the tool itself comes with osmo-banc-doc.
 
 Package: operator-tool-features
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-build
 Description: GSM bench tool: features (in the module build)
  Selects the tool features, held by the module build: /opt/GSM/build/legacy/tools/features.sh.
- This package installs nothing itself; it depends on osmo-banc-build.
+ Its command: osmo-features (it runs the module's file); the tool itself comes with osmo-banc-build.
 
 Package: operator-tool-fft
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-fft
 Description: GSM bench tool: fft (in the module fft)
  Selects the tool fft, held by the module fft: /opt/GSM/fft/tools/fft.sh.
- This package installs nothing itself; it depends on osmo-banc-fft.
+ Its command: osmo-fft (it runs the module's file); the tool itself comes with osmo-banc-fft.
 
 Package: operator-tool-fft2
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-fft
 Description: GSM bench tool: fft2 (in the module fft)
  Selects the tool fft2, held by the module fft: /opt/GSM/fft/tools/fft2.sh.
- This package installs nothing itself; it depends on osmo-banc-fft.
+ Its command: osmo-fft2 (it runs the module's file); the tool itself comes with osmo-banc-fft.
 
 Package: operator-tool-fft-global
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-fft
 Description: GSM bench tool: fft_global (in the module fft)
  Selects the tool fft_global, held by the module fft: /opt/GSM/fft/tools/fft_global.sh.
- This package installs nothing itself; it depends on osmo-banc-fft.
+ Its command: osmo-fft-global (it runs the module's file); the tool itself comes with osmo-banc-fft.
 
 Package: operator-tool-freecalypso-fetch
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-magnetite
 Description: GSM bench tool: freecalypso-fetch (in the module magnetite)
  Selects the tool freecalypso-fetch, held by the module magnetite: /opt/GSM/magnetite/tools/freecalypso-fetch.sh.
- This package installs nothing itself; it depends on osmo-banc-magnetite.
+ Its command: osmo-freecalypso-fetch (it runs the module's file); the tool itself comes with osmo-banc-magnetite.
 
 Package: operator-tool-full-qmd
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-doc
 Description: GSM bench tool: full_qmd (in the module doc)
  Selects the tool full_qmd, held by the module doc: /opt/GSM/doc/tools/full_qmd.sh.
- This package installs nothing itself; it depends on osmo-banc-doc.
+ Its command: osmo-full-qmd (it runs the module's file); the tool itself comes with osmo-banc-doc.
 
 Package: operator-tool-full-text
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-doc
 Description: GSM bench tool: full_text (in the module doc)
  Selects the tool full_text, held by the module doc: /opt/GSM/doc/tools/full_text.sh.
- This package installs nothing itself; it depends on osmo-banc-doc.
+ Its command: osmo-full-text (it runs the module's file); the tool itself comes with osmo-banc-doc.
 
 Package: operator-tool-gnome-extensions-install
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: gnome-extensions-install (in the module desktop)
  Selects the tool gnome-extensions-install, held by the module desktop: /opt/GSM/desktop/tools/gnome-extensions-install.sh.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-gnome-extensions-install (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-grgsm-relay-decode
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-capture
 Description: GSM bench tool: grgsm_relay_decode (in the module capture)
  Selects the tool grgsm_relay_decode, held by the module capture: /opt/GSM/capture/tools/grgsm_relay_decode.py.
- This package installs nothing itself; it depends on osmo-banc-capture.
+ Its command: osmo-grgsm-relay-decode (it runs the module's file); the tool itself comes with osmo-banc-capture.
 
 Package: operator-tool-grub-theme-render
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: grub-theme-render (in the module desktop)
  Selects the tool grub-theme-render, held by the module desktop: /opt/GSM/desktop/tools/grub-theme-render.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-grub-theme-render (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-huawei-at
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-dongle
 Description: GSM bench tool: huawei_at (in the module dongle)
  Selects the tool huawei_at, held by the module dongle: /opt/GSM/dongle/tools/huawei_at.py.
- This package installs nothing itself; it depends on osmo-banc-dongle.
+ Its command: osmo-huawei-at (it runs the module's file); the tool itself comes with osmo-banc-dongle.
 
 Package: operator-tool-kconfig
 Architecture: all
@@ -331,77 +357,77 @@ Architecture: all
 Depends: ${misc:Depends}, osmo-banc-lora-link
 Description: GSM bench tool: lora-ptt (in the module lora-link)
  Selects the tool lora-ptt, held by the module lora-link: /opt/GSM/lora-link/tools/lora-ptt.
- This package installs nothing itself; it depends on osmo-banc-lora-link.
+ Its command: osmo-lora-ptt (it runs the module's file); the tool itself comes with osmo-banc-lora-link.
 
 Package: operator-tool-make-docker-image
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-build
 Description: GSM bench tool: make-docker-image (in the module build)
  Selects the tool make-docker-image, held by the module build: /opt/GSM/build/legacy/tools/make-docker-image.sh.
- This package installs nothing itself; it depends on osmo-banc-build.
+ Its command: osmo-make-docker-image (it runs the module's file); the tool itself comes with osmo-banc-build.
 
 Package: operator-tool-matrix
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-capture
 Description: GSM bench tool: matrix (in the module capture)
  Selects the tool matrix, held by the module capture: /opt/GSM/capture/tools/matrix.sh.
- This package installs nothing itself; it depends on osmo-banc-capture.
+ Its command: osmo-matrix (it runs the module's file); the tool itself comes with osmo-banc-capture.
 
 Package: operator-tool-menuconfig
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-build
 Description: GSM bench tool: menuconfig (in the module build)
  Selects the tool menuconfig, held by the module build: /opt/GSM/build/legacy/tools/menuconfig.sh.
- This package installs nothing itself; it depends on osmo-banc-build.
+ Its command: osmo-menuconfig (it runs the module's file); the tool itself comes with osmo-banc-build.
 
 Package: operator-tool-neuralyser-gif
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: neuralyser-gif (in the module desktop)
  Selects the tool neuralyser-gif, held by the module desktop: /opt/GSM/desktop/tools/neuralyser-gif.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-neuralyser-gif (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-balise-pose
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-balise-pose (in the module desktop)
  Selects the tool osmo-balise-pose, held by the module desktop: /opt/GSM/desktop/tools/osmo-balise-pose.sh.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-balise-pose (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-balise
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-balise (in the module desktop)
  Selects the tool osmo-balise, held by the module desktop: /opt/GSM/desktop/tools/osmo-balise.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-balise (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-banc-args
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-wan
 Description: GSM bench tool: osmo-banc-args (in the module wan)
  Selects the tool osmo-banc-args, held by the module wan: /opt/GSM/wan/tools/osmo-banc-args.sh.
- This package installs nothing itself; it depends on osmo-banc-wan.
+ Its command: osmo-banc-args (it runs the module's file); the tool itself comes with osmo-banc-wan.
 
 Package: operator-tool-osmo-banc-bouton
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-scheduler
 Description: GSM bench tool: osmo-banc-bouton (in the module scheduler)
  Selects the tool osmo-banc-bouton, held by the module scheduler: /opt/GSM/scheduler/tools/osmo-banc-bouton.py.
- This package installs nothing itself; it depends on osmo-banc-scheduler.
+ Its command: osmo-banc-bouton (it runs the module's file); the tool itself comes with osmo-banc-scheduler.
 
 Package: operator-tool-osmo-banc-cmd
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-scheduler
 Description: GSM bench tool: osmo-banc-cmd (in the module scheduler)
  Selects the tool osmo-banc-cmd, held by the module scheduler: /opt/GSM/scheduler/tools/osmo-banc-cmd.sh.
- This package installs nothing itself; it depends on osmo-banc-scheduler.
+ Its command: osmo-banc-cmd (it runs the module's file); the tool itself comes with osmo-banc-scheduler.
 
 Package: operator-tool-osmo-banner
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-banner (in the module desktop)
  Selects the tool osmo-banner, held by the module desktop: /opt/GSM/desktop/tools/osmo-banner.sh.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-banner (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-c123-gtk
 Architecture: all
@@ -415,140 +441,140 @@ Architecture: all
 Depends: ${misc:Depends}, osmo-banc-ciphering
 Description: GSM bench tool: osmo-chiffrement (in the module ciphering)
  Selects the tool osmo-chiffrement, held by the module ciphering: /opt/GSM/ciphering/tools/osmo-chiffrement.sh.
- This package installs nothing itself; it depends on osmo-banc-ciphering.
+ Its command: osmo-chiffrement (it runs the module's file); the tool itself comes with osmo-banc-ciphering.
 
 Package: operator-tool-osmo-demarrage-magnetite
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-magnetite
 Description: GSM bench tool: osmo-demarrage-magnetite (in the module magnetite)
  Selects the tool osmo-demarrage-magnetite, held by the module magnetite: /opt/GSM/magnetite/tools/osmo-demarrage-magnetite.sh.
- This package installs nothing itself; it depends on osmo-banc-magnetite.
+ Its command: osmo-demarrage-magnetite (it runs the module's file); the tool itself comes with osmo-banc-magnetite.
 
 Package: operator-tool-osmo-dino
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-dino (in the module desktop)
  Selects the tool osmo-dino, held by the module desktop: /opt/GSM/desktop/tools/osmo-dino.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-dino (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-dongle-call
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-dongle
 Description: GSM bench tool: osmo-dongle-call (in the module dongle)
  Selects the tool osmo-dongle-call, held by the module dongle: /opt/GSM/dongle/tools/osmo-dongle-call.py.
- This package installs nothing itself; it depends on osmo-banc-dongle.
+ Its command: osmo-dongle-call (it runs the module's file); the tool itself comes with osmo-banc-dongle.
 
 Package: operator-tool-osmo-dongle-install
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-dongle
 Description: GSM bench tool: osmo-dongle-install (in the module dongle)
  Selects the tool osmo-dongle-install, held by the module dongle: /opt/GSM/dongle/tools/osmo-dongle-install.sh.
- This package installs nothing itself; it depends on osmo-banc-dongle.
+ Its command: osmo-dongle-install (it runs the module's file); the tool itself comes with osmo-banc-dongle.
 
 Package: operator-tool-osmo-dongle-passerelle
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-dongle
 Description: GSM bench tool: osmo-dongle-passerelle (in the module dongle)
  Selects the tool osmo-dongle-passerelle, held by the module dongle: /opt/GSM/dongle/tools/osmo-dongle-passerelle.py.
- This package installs nothing itself; it depends on osmo-banc-dongle.
+ Its command: osmo-dongle-passerelle (it runs the module's file); the tool itself comes with osmo-banc-dongle.
 
 Package: operator-tool-osmo-dongle-sms
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-dongle
 Description: GSM bench tool: osmo-dongle-sms (in the module dongle)
  Selects the tool osmo-dongle-sms, held by the module dongle: /opt/GSM/dongle/tools/osmo-dongle-sms.py.
- This package installs nothing itself; it depends on osmo-banc-dongle.
+ Its command: osmo-dongle-sms (it runs the module's file); the tool itself comes with osmo-banc-dongle.
 
 Package: operator-tool-osmo-drivers
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-addition
 Description: GSM bench tool: osmo-drivers (in the module addition)
  Selects the tool osmo-drivers, held by the module addition: /opt/GSM/addition/tools/osmo-drivers.sh.
- This package installs nothing itself; it depends on osmo-banc-addition.
+ Its command: osmo-drivers (it runs the module's file); the tool itself comes with osmo-banc-addition.
 
 Package: operator-tool-osmo-epc
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-4g
 Description: GSM bench tool: osmo-epc (in the module 4g)
  Selects the tool osmo-epc, held by the module 4g: /opt/GSM/4g/tools/osmo-epc.sh.
- This package installs nothing itself; it depends on osmo-banc-4g.
+ Its command: osmo-epc (it runs the module's file); the tool itself comes with osmo-banc-4g.
 
 Package: operator-tool-osmo-extras-install
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-addition
 Description: GSM bench tool: osmo-extras-install (in the module addition)
  Selects the tool osmo-extras-install, held by the module addition: /opt/GSM/addition/tools/osmo-extras-install.sh.
- This package installs nothing itself; it depends on osmo-banc-addition.
+ Its command: osmo-extras-install (it runs the module's file); the tool itself comes with osmo-banc-addition.
 
 Package: operator-tool-osmo-fft-snap
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-fft
 Description: GSM bench tool: osmo-fft-snap (in the module fft)
  Selects the tool osmo-fft-snap, held by the module fft: /opt/GSM/fft/tools/osmo-fft-snap.py.
- This package installs nothing itself; it depends on osmo-banc-fft.
+ Its command: osmo-fft-snap (it runs the module's file); the tool itself comes with osmo-banc-fft.
 
 Package: operator-tool-osmo-firmware-seul
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-fleet
 Description: GSM bench tool: osmo-firmware-seul (in the module fleet)
  Selects the tool osmo-firmware-seul, held by the module fleet: /opt/GSM/fleet/tools/osmo-firmware-seul.sh.
- This package installs nothing itself; it depends on osmo-banc-fleet.
+ Its command: osmo-firmware-seul (it runs the module's file); the tool itself comes with osmo-banc-fleet.
 
 Package: operator-tool-osmo-firmwares-install
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-addition
 Description: GSM bench tool: osmo-firmwares-install (in the module addition)
  Selects the tool osmo-firmwares-install, held by the module addition: /opt/GSM/addition/tools/osmo-firmwares-install.sh.
- This package installs nothing itself; it depends on osmo-banc-addition.
+ Its command: osmo-firmwares-install (it runs the module's file); the tool itself comes with osmo-banc-addition.
 
 Package: operator-tool-osmo-fond-antenne
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-fond-antenne (in the module desktop)
  Selects the tool osmo-fond-antenne, held by the module desktop: /opt/GSM/desktop/tools/osmo-fond-antenne.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-fond-antenne (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-fond-bleu
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-fond-bleu (in the module desktop)
  Selects the tool osmo-fond-bleu, held by the module desktop: /opt/GSM/desktop/tools/osmo-fond-bleu.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-fond-bleu (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-fond-repos
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-fond-repos (in the module desktop)
  Selects the tool osmo-fond-repos, held by the module desktop: /opt/GSM/desktop/tools/osmo-fond-repos.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-fond-repos (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-fond
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-fond (in the module desktop)
  Selects the tool osmo-fond, held by the module desktop: /opt/GSM/desktop/tools/osmo-fond.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-fond (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-fonds-menage
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-fonds-menage (in the module desktop)
  Selects the tool osmo-fonds-menage, held by the module desktop: /opt/GSM/desktop/tools/osmo-fonds-menage.sh.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-fonds-menage (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-gcc-alternatives
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-build
 Description: GSM bench tool: osmo-gcc-alternatives (in the module build)
  Selects the tool osmo-gcc-alternatives, held by the module build: /opt/GSM/build/tools/osmo-gcc-alternatives.sh.
- This package installs nothing itself; it depends on osmo-banc-build.
+ Its command: osmo-gcc-alternatives (it runs the module's file); the tool itself comes with osmo-banc-build.
 
 Package: operator-tool-osmo-git-update
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-build
 Description: GSM bench tool: osmo-git-update (in the module build)
  Selects the tool osmo-git-update, held by the module build: /opt/GSM/build/tools/osmo-git-update.sh.
- This package installs nothing itself; it depends on osmo-banc-build.
+ Its command: osmo-git-update (it runs the module's file); the tool itself comes with osmo-banc-build.
 
 Package: operator-tool-osmo-gtk-presentation
 Architecture: all
@@ -569,63 +595,63 @@ Architecture: all
 Depends: ${misc:Depends}, osmo-banc-gapk
 Description: GSM bench tool: osmo-hr-transcodeur (in the module gapk)
  Selects the tool osmo-hr-transcodeur, held by the module gapk: /opt/GSM/gapk/tools/osmo-hr-transcodeur.py.
- This package installs nothing itself; it depends on osmo-banc-gapk.
+ Its command: osmo-hr-transcodeur (it runs the module's file); the tool itself comes with osmo-banc-gapk.
 
 Package: operator-tool-osmo-info
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-info (in the module desktop)
  Selects the tool osmo-info, held by the module desktop: /opt/GSM/desktop/tools/osmo-info.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-info (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-iso-gtk
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-build
 Description: GSM bench tool: osmo-iso-gtk (in the module build)
  Selects the tool osmo-iso-gtk, held by the module build: /opt/GSM/build/legacy/tools/osmo-iso-gtk.py.
- This package installs nothing itself; it depends on osmo-banc-build.
+ Its command: osmo-iso-gtk (it runs the module's file); the tool itself comes with osmo-banc-build.
 
 Package: operator-tool-osmo-launcher
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-launcher (in the module desktop)
  Selects the tool osmo-launcher, held by the module desktop: /opt/GSM/desktop/tools/osmo-launcher.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-launcher (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-lora-voice
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-lora-link
 Description: GSM bench tool: osmo-lora-voice (in the module lora-link)
  Selects the tool osmo-lora-voice, held by the module lora-link: /opt/GSM/lora-link/tools/osmo-lora-voice.py.
- This package installs nothing itself; it depends on osmo-banc-lora-link.
+ Its command: osmo-lora-voice (it runs the module's file); the tool itself comes with osmo-banc-lora-link.
 
 Package: operator-tool-osmo-lte-install
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-4g
 Description: GSM bench tool: osmo-lte-install (in the module 4g)
  Selects the tool osmo-lte-install, held by the module 4g: /opt/GSM/4g/tools/osmo-lte-install.sh.
- This package installs nothing itself; it depends on osmo-banc-4g.
+ Its command: osmo-lte-install (it runs the module's file); the tool itself comes with osmo-banc-4g.
 
 Package: operator-tool-osmo-lte
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-4g
 Description: GSM bench tool: osmo-lte (in the module 4g)
  Selects the tool osmo-lte, held by the module 4g: /opt/GSM/4g/tools/osmo-lte.sh.
- This package installs nothing itself; it depends on osmo-banc-4g.
+ Its command: osmo-lte (it runs the module's file); the tool itself comes with osmo-banc-4g.
 
 Package: operator-tool-osmo-moon
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-moon (in the module desktop)
  Selects the tool osmo-moon, held by the module desktop: /opt/GSM/desktop/tools/osmo-moon.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-moon (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-ms-ajouter
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-fleet
 Description: GSM bench tool: osmo-ms-ajouter (in the module fleet)
  Selects the tool osmo-ms-ajouter, held by the module fleet: /opt/GSM/fleet/tools/osmo-ms-ajouter.sh.
- This package installs nothing itself; it depends on osmo-banc-fleet.
+ Its command: osmo-ms-ajouter (it runs the module's file); the tool itself comes with osmo-banc-fleet.
 
 Package: operator-tool-osmo-ms-pont
 Architecture: all
@@ -639,140 +665,140 @@ Architecture: all
 Depends: ${misc:Depends}, osmo-banc-ofono
 Description: GSM bench tool: osmo-ofono-bridge (in the module ofono)
  Selects the tool osmo-ofono-bridge, held by the module ofono: /opt/GSM/ofono/tools/osmo-ofono-bridge.py.
- This package installs nothing itself; it depends on osmo-banc-ofono.
+ Its command: osmo-ofono-bridge (it runs the module's file); the tool itself comes with osmo-banc-ofono.
 
 Package: operator-tool-osmo-op
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-node
 Description: GSM bench tool: osmo-op (in the module node)
  Selects the tool osmo-op, held by the module node: /opt/GSM/node/tools/osmo-op.sh.
- This package installs nothing itself; it depends on osmo-banc-node.
+ Its command: osmo-op (it runs the module's file); the tool itself comes with osmo-banc-node.
 
 Package: operator-tool-osmo-panel
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-panel (in the module desktop)
  Selects the tool osmo-panel, held by the module desktop: /opt/GSM/desktop/tools/osmo-panel.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-panel (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-patches-apply
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-build
 Description: GSM bench tool: osmo-patches-apply (in the module build)
  Selects the tool osmo-patches-apply, held by the module build: /opt/GSM/build/legacy/tools/osmo-patches-apply.sh.
- This package installs nothing itself; it depends on osmo-banc-build.
+ Its command: osmo-patches-apply (it runs the module's file); the tool itself comes with osmo-banc-build.
 
 Package: operator-tool-osmo-phonesim-banc
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-ofono
 Description: GSM bench tool: osmo-phonesim-banc (in the module ofono)
  Selects the tool osmo-phonesim-banc, held by the module ofono: /opt/GSM/ofono/tools/osmo-phonesim-banc.py.
- This package installs nothing itself; it depends on osmo-banc-ofono.
+ Its command: osmo-phonesim-banc (it runs the module's file); the tool itself comes with osmo-banc-ofono.
 
 Package: operator-tool-osmo-pmos-build
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos-build (in the module pmos)
  Selects the tool osmo-pmos-build, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos-build.sh.
- This package installs nothing itself; it depends on osmo-banc-pmos.
+ Its command: osmo-pmos-build (it runs the module's file); the tool itself comes with osmo-banc-pmos.
 
 Package: operator-tool-osmo-pmos-install
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos-install (in the module pmos)
  Selects the tool osmo-pmos-install, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos-install.sh.
- This package installs nothing itself; it depends on osmo-banc-pmos.
+ Its command: osmo-pmos-install (it runs the module's file); the tool itself comes with osmo-banc-pmos.
 
 Package: operator-tool-osmo-pmos-qemu
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos-qemu (in the module pmos)
  Selects the tool osmo-pmos-qemu, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos-qemu.sh.
- This package installs nothing itself; it depends on osmo-banc-pmos.
+ Its command: osmo-pmos-qemu (it runs the module's file); the tool itself comes with osmo-banc-pmos.
 
 Package: operator-tool-osmo-pmos-setup
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos-setup (in the module pmos)
  Selects the tool osmo-pmos-setup, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos-setup.sh.
- This package installs nothing itself; it depends on osmo-banc-pmos.
+ Its command: osmo-pmos-setup (it runs the module's file); the tool itself comes with osmo-banc-pmos.
 
 Package: operator-tool-osmo-pmos
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos (in the module pmos)
  Selects the tool osmo-pmos, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos.sh.
- This package installs nothing itself; it depends on osmo-banc-pmos.
+ Its command: osmo-pmos (it runs the module's file); the tool itself comes with osmo-banc-pmos.
 
 Package: operator-tool-osmo-ril-atmodem
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-ofono
 Description: GSM bench tool: osmo-ril-atmodem (in the module ofono)
  Selects the tool osmo-ril-atmodem, held by the module ofono: /opt/GSM/ofono/tools/osmo-ril-atmodem.py.
- This package installs nothing itself; it depends on osmo-banc-ofono.
+ Its command: osmo-ril-atmodem (it runs the module's file); the tool itself comes with osmo-banc-ofono.
 
 Package: operator-tool-osmo-sim-install
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-sim
 Description: GSM bench tool: osmo-sim-install (in the module sim)
  Selects the tool osmo-sim-install, held by the module sim: /opt/GSM/sim/tools/osmo-sim-install.sh.
- This package installs nothing itself; it depends on osmo-banc-sim.
+ Its command: osmo-sim-install (it runs the module's file); the tool itself comes with osmo-banc-sim.
 
 Package: operator-tool-osmo-sim
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-sim
 Description: GSM bench tool: osmo-sim (in the module sim)
  Selects the tool osmo-sim, held by the module sim: /opt/GSM/sim/tools/osmo-sim.sh.
- This package installs nothing itself; it depends on osmo-banc-sim.
+ Its command: osmo-sim (it runs the module's file); the tool itself comes with osmo-banc-sim.
 
 Package: operator-tool-osmo-supplements-firstboot
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-addition
 Description: GSM bench tool: osmo-supplements-firstboot (in the module addition)
  Selects the tool osmo-supplements-firstboot, held by the module addition: /opt/GSM/addition/tools/osmo-supplements-firstboot.sh.
- This package installs nothing itself; it depends on osmo-banc-addition.
+ Its command: osmo-supplements-firstboot (it runs the module's file); the tool itself comes with osmo-banc-addition.
 
 Package: operator-tool-osmo-telecom-boot
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-security
 Description: GSM bench tool: osmo-telecom-boot (in the module security)
  Selects the tool osmo-telecom-boot, held by the module security: /opt/GSM/security/tools/osmo-telecom-boot.sh.
- This package installs nothing itself; it depends on osmo-banc-security.
+ Its command: osmo-telecom-boot (it runs the module's file); the tool itself comes with osmo-banc-security.
 
 Package: operator-tool-osmo-topzone
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-topzone (in the module desktop)
  Selects the tool osmo-topzone, held by the module desktop: /opt/GSM/desktop/tools/osmo-topzone.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-topzone (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-ts-probe
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-capture
 Description: GSM bench tool: osmo-ts-probe (in the module capture)
  Selects the tool osmo-ts-probe, held by the module capture: /opt/GSM/capture/tools/osmo-ts-probe.py.
- This package installs nothing itself; it depends on osmo-banc-capture.
+ Its command: osmo-ts-probe (it runs the module's file); the tool itself comes with osmo-banc-capture.
 
 Package: operator-tool-osmo-wallpaper
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: osmo-wallpaper (in the module desktop)
  Selects the tool osmo-wallpaper, held by the module desktop: /opt/GSM/desktop/tools/osmo-wallpaper.sh.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-wallpaper (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-osmo-wg
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-wireguard
 Description: GSM bench tool: osmo-wg (in the module wireguard)
  Selects the tool osmo-wg, held by the module wireguard: /opt/GSM/wireguard/tools/osmo-wg.sh.
- This package installs nothing itself; it depends on osmo-banc-wireguard.
+ Its command: osmo-wg (it runs the module's file); the tool itself comes with osmo-banc-wireguard.
 
 Package: operator-tool-osmo-wireshark-root
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-capture
 Description: GSM bench tool: osmo-wireshark-root (in the module capture)
  Selects the tool osmo-wireshark-root, held by the module capture: /opt/GSM/capture/tools/osmo-wireshark-root.sh.
- This package installs nothing itself; it depends on osmo-banc-capture.
+ Its command: osmo-wireshark-root (it runs the module's file); the tool itself comes with osmo-banc-capture.
 
 Package: operator-tool-osmo-gtk-fft
 Architecture: all
@@ -814,49 +840,49 @@ Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: overlay-draw (in the module desktop)
  Selects the tool overlay-draw, held by the module desktop: /opt/GSM/desktop/tools/overlay-draw.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-overlay-draw (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-paysage-render
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: paysage-render (in the module desktop)
  Selects the tool paysage-render, held by the module desktop: /opt/GSM/desktop/tools/paysage-render.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-paysage-render (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-plymouth-installer
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: plymouth-installer (in the module desktop)
  Selects the tool plymouth-installer, held by the module desktop: /opt/GSM/desktop/tools/plymouth-installer.sh.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-plymouth-installer (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-plymouth-render-chrome
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: plymouth-render-chrome (in the module desktop)
  Selects the tool plymouth-render-chrome, held by the module desktop: /opt/GSM/desktop/tools/plymouth-render-chrome.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-plymouth-render-chrome (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-plymouth-render-gif
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: plymouth-render-gif (in the module desktop)
  Selects the tool plymouth-render-gif, held by the module desktop: /opt/GSM/desktop/tools/plymouth-render-gif.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-plymouth-render-gif (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-plymouth-render
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: plymouth-render (in the module desktop)
  Selects the tool plymouth-render, held by the module desktop: /opt/GSM/desktop/tools/plymouth-render.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-plymouth-render (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-screenfetch-art
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: screenfetch-art (in the module desktop)
  Selects the tool screenfetch-art, held by the module desktop: /opt/GSM/desktop/tools/screenfetch-art.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-screenfetch-art (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-softsim
 Architecture: all
@@ -870,39 +896,137 @@ Architecture: all
 Depends: ${misc:Depends}, osmo-banc-operator
 Description: GSM bench tool: status (in the module operator)
  Selects the tool status, held by the module operator: /opt/GSM/operator/scripts/status.sh.
- This package installs nothing itself; it depends on osmo-banc-operator.
+ Its command: osmo-status (it runs the module's file); the tool itself comes with osmo-banc-operator.
 
 Package: operator-tool-unimatrix
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: unimatrix (in the module desktop)
  Selects the tool unimatrix, held by the module desktop: /opt/GSM/desktop/tools/unimatrix.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-unimatrix (it runs the module's file); the tool itself comes with osmo-banc-desktop.
 
 Package: operator-tool-vbox-wan-lab
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-wan
 Description: GSM bench tool: vbox-wan-lab (in the module wan)
  Selects the tool vbox-wan-lab, held by the module wan: /opt/GSM/wan/tools/vbox-wan-lab.sh.
- This package installs nothing itself; it depends on osmo-banc-wan.
+ Its command: osmo-vbox-wan-lab (it runs the module's file); the tool itself comes with osmo-banc-wan.
 
 Package: operator-tool-vty-connect
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-scheduler
 Description: GSM bench tool: vty-connect (in the module scheduler)
  Selects the tool vty-connect, held by the module scheduler: /opt/GSM/scheduler/tools/vty-connect.exp.
- This package installs nothing itself; it depends on osmo-banc-scheduler.
+ Its command: osmo-vty-connect (it runs the module's file); the tool itself comes with osmo-banc-scheduler.
 
 Package: operator-tool-vty-menu
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-scheduler
 Description: GSM bench tool: vty-menu (in the module scheduler)
  Selects the tool vty-menu, held by the module scheduler: /opt/GSM/scheduler/tools/vty-menu.sh.
- This package installs nothing itself; it depends on osmo-banc-scheduler.
+ Its command: osmo-vty-menu (it runs the module's file); the tool itself comes with osmo-banc-scheduler.
 
 Package: operator-tool-wallpaper-render
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-desktop
 Description: GSM bench tool: wallpaper-render (in the module desktop)
  Selects the tool wallpaper-render, held by the module desktop: /opt/GSM/desktop/tools/wallpaper-render.py.
- This package installs nothing itself; it depends on osmo-banc-desktop.
+ Its command: osmo-wallpaper-render (it runs the module's file); the tool itself comes with osmo-banc-desktop.
+
+Package: operator-tool-start
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-scheduler
+Description: GSM bench tool: start (in the module scheduler)
+ Selects the tool start, held by the module scheduler: /opt/GSM/scheduler/start.sh.
+ Its command: osmo-start (it runs the module's file); the tool itself comes with osmo-banc-scheduler.
+
+Package: operator-tool-launch
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-scheduler
+Description: GSM bench tool: launch (in the module scheduler)
+ Selects the tool launch, held by the module scheduler: /opt/GSM/scheduler/launch.sh.
+ Its command: osmo-launch (it runs the module's file); the tool itself comes with osmo-banc-scheduler.
+
+Package: operator-tool-magnetite-c139
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-magnetite
+Description: GSM bench tool: magnetite-c139 (in the module magnetite)
+ Selects the tool magnetite-c139, held by the module magnetite: /opt/GSM/magnetite/scripts/magnetite-c139.sh.
+ Its command: osmo-magnetite-c139 (it runs the module's file); the tool itself comes with osmo-banc-magnetite.
+
+Package: operator-tool-test-console
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: test-console (in the module ss7)
+ Selects the tool test-console, held by the module ss7: /opt/GSM/ss7/navigation/test-console.sh.
+ Its command: osmo-test-console (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-check-all
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: check_all (in the module ss7)
+ Selects the tool check_all, held by the module ss7: /opt/GSM/ss7/checks/check_all.sh.
+ Its command: osmo-check-all (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-global-check
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: global_check (in the module ss7)
+ Selects the tool global_check, held by the module ss7: /opt/GSM/ss7/checks/global_check.sh.
+ Its command: osmo-global-check (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-ss7-check
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: ss7_check (in the module ss7)
+ Selects the tool ss7_check, held by the module ss7: /opt/GSM/ss7/checks/ss7_check.sh.
+ Its command: osmo-ss7-check (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-wan-ss7-check
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: wan_ss7_check (in the module ss7)
+ Selects the tool wan_ss7_check, held by the module ss7: /opt/GSM/ss7/checks/wan_ss7_check.sh.
+ Its command: osmo-wan-ss7-check (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-diag-interstp
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: diag-interstp (in the module ss7)
+ Selects the tool diag-interstp, held by the module ss7: /opt/GSM/ss7/checks/diag-interstp.sh.
+ Its command: osmo-diag-interstp (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-diag-stp-operator
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: diag-stp-operator (in the module ss7)
+ Selects the tool diag-stp-operator, held by the module ss7: /opt/GSM/ss7/checks/diag-stp-operator.sh.
+ Its command: osmo-diag-stp-operator (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-annuaire
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: annuaire (in the module ss7)
+ Selects the tool annuaire, held by the module ss7: /opt/GSM/ss7/checks/annuaire.sh.
+ Its command: osmo-annuaire (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-operator-summary
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: operator_summary (in the module ss7)
+ Selects the tool operator_summary, held by the module ss7: /opt/GSM/ss7/checks/operator_summary.sh.
+ Its command: osmo-operator-summary (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-vty-debug-dump
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-ss7
+Description: GSM bench tool: vty-debug-dump (in the module ss7)
+ Selects the tool vty-debug-dump, held by the module ss7: /opt/GSM/ss7/checks/vty-debug-dump.sh.
+ Its command: osmo-vty-debug-dump (it runs the module's file); the tool itself comes with osmo-banc-ss7.
+
+Package: operator-tool-addition
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-addition
+Description: GSM bench tool: addition (in the module addition)
+ Selects the tool addition, held by the module addition: /opt/GSM/addition/addition.sh.
+ Its command: osmo-addition (it runs the module's file); the tool itself comes with osmo-banc-addition.

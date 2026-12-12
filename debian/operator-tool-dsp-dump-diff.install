@@ -1,1 +1,2 @@
 tools/dsp-dump-diff.py opt/GSM/operator-tools/tools/
+bin/osmo-dsp-dump-diff usr/bin/

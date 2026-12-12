@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-full-text - operator-tool-full-text: /opt/GSM/doc/tools/full_text.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/doc/tools/full_text.sh "$@"

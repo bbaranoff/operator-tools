@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-status - operator-tool-status: /opt/GSM/operator/scripts/status.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/operator/scripts/status.sh "$@"

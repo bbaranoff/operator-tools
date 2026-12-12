@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-dino - operator-tool-osmo-dino: /opt/GSM/desktop/tools/osmo-dino.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/osmo-dino.py "$@"

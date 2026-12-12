@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-grgsm-relay-decode - operator-tool-grgsm-relay-decode: /opt/GSM/capture/tools/grgsm_relay_decode.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/capture/tools/grgsm_relay_decode.py "$@"

@@ -1,0 +1,1 @@
+bin/osmo-make-docker-image usr/bin/

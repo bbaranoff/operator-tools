@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-fonds-menage - operator-tool-osmo-fonds-menage: /opt/GSM/desktop/tools/osmo-fonds-menage.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/desktop/tools/osmo-fonds-menage.sh "$@"

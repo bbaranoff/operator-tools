@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-ts-probe - operator-tool-osmo-ts-probe: /opt/GSM/capture/tools/osmo-ts-probe.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/capture/tools/osmo-ts-probe.py "$@"

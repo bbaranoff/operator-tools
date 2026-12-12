@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-op - operator-tool-osmo-op: /opt/GSM/node/tools/osmo-op.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/node/tools/osmo-op.sh "$@"

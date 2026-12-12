@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-magnetite-c139 - operator-tool-magnetite-c139: /opt/GSM/magnetite/scripts/magnetite-c139.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/magnetite/scripts/magnetite-c139.sh "$@"

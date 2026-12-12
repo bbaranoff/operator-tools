@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-vbox-wan-lab - operator-tool-vbox-wan-lab: /opt/GSM/wan/tools/vbox-wan-lab.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/wan/tools/vbox-wan-lab.sh "$@"

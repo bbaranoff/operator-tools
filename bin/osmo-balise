@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-balise - operator-tool-osmo-balise: /opt/GSM/desktop/tools/osmo-balise.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/osmo-balise.py "$@"

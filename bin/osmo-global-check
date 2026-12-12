@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-global-check - operator-tool-global-check: /opt/GSM/ss7/checks/global_check.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/ss7/checks/global_check.sh "$@"

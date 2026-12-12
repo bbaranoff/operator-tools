@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-full-qmd - operator-tool-full-qmd: /opt/GSM/doc/tools/full_qmd.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/doc/tools/full_qmd.sh "$@"

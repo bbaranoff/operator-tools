@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-make-docker-image - operator-tool-make-docker-image: /opt/GSM/build/legacy/tools/make-docker-image.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/build/legacy/tools/make-docker-image.sh "$@"

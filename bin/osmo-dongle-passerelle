@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-dongle-passerelle - operator-tool-osmo-dongle-passerelle: /opt/GSM/dongle/tools/osmo-dongle-passerelle.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/dongle/tools/osmo-dongle-passerelle.py "$@"

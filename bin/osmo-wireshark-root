@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-wireshark-root - operator-tool-osmo-wireshark-root: /opt/GSM/capture/tools/osmo-wireshark-root.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/capture/tools/osmo-wireshark-root.sh "$@"

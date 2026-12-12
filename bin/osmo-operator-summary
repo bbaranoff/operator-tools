@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-operator-summary - operator-tool-operator-summary: /opt/GSM/ss7/checks/operator_summary.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/ss7/checks/operator_summary.sh "$@"

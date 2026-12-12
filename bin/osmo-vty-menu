@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-vty-menu - operator-tool-vty-menu: /opt/GSM/scheduler/tools/vty-menu.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/scheduler/tools/vty-menu.sh "$@"

@@ -1,1 +1,2 @@
 tools/daram_sweep.sh opt/GSM/operator-tools/tools/
+bin/osmo-daram-sweep usr/bin/

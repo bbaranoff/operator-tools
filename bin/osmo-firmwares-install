@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-firmwares-install - operator-tool-osmo-firmwares-install: /opt/GSM/addition/tools/osmo-firmwares-install.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/addition/tools/osmo-firmwares-install.sh "$@"

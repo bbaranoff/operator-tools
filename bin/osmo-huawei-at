@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-huawei-at - operator-tool-huawei-at: /opt/GSM/dongle/tools/huawei_at.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/dongle/tools/huawei_at.py "$@"

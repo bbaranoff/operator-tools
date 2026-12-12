@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-vty-connect - operator-tool-vty-connect: /opt/GSM/scheduler/tools/vty-connect.exp (written by operator-tools/gen-debian.py)
+exec expect /opt/GSM/scheduler/tools/vty-connect.exp "$@"

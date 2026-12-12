@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-git-update - operator-tool-osmo-git-update: /opt/GSM/build/tools/osmo-git-update.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/build/tools/osmo-git-update.sh "$@"

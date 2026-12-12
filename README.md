@@ -11,6 +11,17 @@ wants them all. `operator-full tools` lists them and selects them one by one.
   on the module's package (`osmo-banc-<module>`, `osmo-gtk`), which puts the tool in
   `/opt/GSM/<module>/`. So no tool is shipped twice.
 
+- **Every tool is a command in `/usr/bin`**: `osmo-<name>` (or `<name>` when it already says osmo:
+  `osmo-panel`, `conky-osmo-status`), a two-line launcher in `bin/` that runs the tool where it is
+  (`exec bash /opt/GSM/<module>/<path> "$@"`), so it still finds its neighbours. Not for a folder
+  (`kconfig`, `softsim`), a `.conf`, a library (`_mode.sh`), nor osmo-gtk's own tools (osmo-gtk puts
+  them in `/usr/bin` itself).
+- **What the osmo-gtk window runs is here too** (`ELSEWHERE-GTK`, by hand: it was not in osmo-operator's
+  `tools/`): the checks of `ss7` (`osmo-global-check`, `osmo-check-all`, `osmo-ss7-check` ...),
+  `osmo-start` and `osmo-launch` (scheduler), `osmo-magnetite-c139`, `osmo-test-console`, `osmo-addition`.
+  osmo-gtk takes a tool from its command first. `operator-full` depends on `operator-tools`: the full
+  bench, and its ISO, have them all.
+
     sudo apt install operator-tool-osmo-panel     # one tool (here: osmo-banc-desktop comes with it)
     sudo apt install operator-tools               # all of them
     operator-full tools                           # the list, installed or not; select, deselect

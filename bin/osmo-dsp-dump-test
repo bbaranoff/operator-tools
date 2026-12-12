@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-dsp-dump-test - operator-tool-dsp-dump-test: /opt/GSM/operator-tools/tools/dsp-dump-test.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/operator-tools/tools/dsp-dump-test.sh "$@"

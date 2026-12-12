@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-suite - operator-tool-osmo-suite: /opt/GSM/operator-tools/tools/osmo-suite.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/operator-tools/tools/osmo-suite.sh "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-telecom-boot - operator-tool-osmo-telecom-boot: /opt/GSM/security/tools/osmo-telecom-boot.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/security/tools/osmo-telecom-boot.sh "$@"

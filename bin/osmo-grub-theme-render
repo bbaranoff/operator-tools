@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-grub-theme-render - operator-tool-grub-theme-render: /opt/GSM/desktop/tools/grub-theme-render.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/grub-theme-render.py "$@"

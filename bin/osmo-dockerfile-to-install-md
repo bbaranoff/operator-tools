@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-dockerfile-to-install-md - operator-tool-dockerfile-to-install-md: /opt/GSM/doc/tools/dockerfile-to-install-md.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/doc/tools/dockerfile-to-install-md.sh "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-test-console - operator-tool-test-console: /opt/GSM/ss7/navigation/test-console.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/ss7/navigation/test-console.sh "$@"

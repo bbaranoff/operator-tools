@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-wallpaper - operator-tool-osmo-wallpaper: /opt/GSM/desktop/tools/osmo-wallpaper.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/desktop/tools/osmo-wallpaper.sh "$@"

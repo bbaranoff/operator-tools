@@ -1,1 +1,2 @@
 tools/globals-complet.py opt/GSM/operator-tools/tools/
+bin/osmo-globals-complet usr/bin/

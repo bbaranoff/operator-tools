@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-epc - operator-tool-osmo-epc: /opt/GSM/4g/tools/osmo-epc.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/4g/tools/osmo-epc.sh "$@"

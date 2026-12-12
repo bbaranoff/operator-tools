@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-start - operator-tool-start: /opt/GSM/scheduler/start.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/scheduler/start.sh "$@"

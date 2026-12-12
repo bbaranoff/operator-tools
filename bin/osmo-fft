@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-fft - operator-tool-fft: /opt/GSM/fft/tools/fft.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/fft/tools/fft.sh "$@"

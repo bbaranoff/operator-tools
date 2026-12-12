@@ -1,1 +1,2 @@
 tools/env-dependances.py opt/GSM/operator-tools/tools/
+bin/osmo-env-dependances usr/bin/

@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-globals-complet - operator-tool-globals-complet: /opt/GSM/operator-tools/tools/globals-complet.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/operator-tools/tools/globals-complet.py "$@"

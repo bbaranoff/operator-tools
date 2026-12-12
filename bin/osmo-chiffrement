@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-chiffrement - operator-tool-osmo-chiffrement: /opt/GSM/ciphering/tools/osmo-chiffrement.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/ciphering/tools/osmo-chiffrement.sh "$@"

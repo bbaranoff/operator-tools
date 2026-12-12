@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-diag-stp-operator - operator-tool-diag-stp-operator: /opt/GSM/ss7/checks/diag-stp-operator.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/ss7/checks/diag-stp-operator.sh "$@"

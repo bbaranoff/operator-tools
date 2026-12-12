@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-features - operator-tool-features: /opt/GSM/build/legacy/tools/features.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/build/legacy/tools/features.sh "$@"

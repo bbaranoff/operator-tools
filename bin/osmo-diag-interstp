@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-diag-interstp - operator-tool-diag-interstp: /opt/GSM/ss7/checks/diag-interstp.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/ss7/checks/diag-interstp.sh "$@"

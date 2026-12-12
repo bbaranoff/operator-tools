@@ -1,1 +1,2 @@
 tools/start-config.sh opt/GSM/operator-tools/tools/
+bin/osmo-start-config usr/bin/

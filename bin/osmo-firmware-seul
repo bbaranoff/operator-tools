@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-firmware-seul - operator-tool-osmo-firmware-seul: /opt/GSM/fleet/tools/osmo-firmware-seul.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/fleet/tools/osmo-firmware-seul.sh "$@"

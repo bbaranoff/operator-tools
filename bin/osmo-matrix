@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-matrix - operator-tool-matrix: /opt/GSM/capture/tools/matrix.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/capture/tools/matrix.sh "$@"

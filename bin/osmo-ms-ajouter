@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-ms-ajouter - operator-tool-osmo-ms-ajouter: /opt/GSM/fleet/tools/osmo-ms-ajouter.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/fleet/tools/osmo-ms-ajouter.sh "$@"

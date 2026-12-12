@@ -1,1 +1,2 @@
 tools/osmo-suite.sh opt/GSM/operator-tools/tools/
+bin/osmo-suite usr/bin/

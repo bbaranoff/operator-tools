@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-plymouth-render-chrome - operator-tool-plymouth-render-chrome: /opt/GSM/desktop/tools/plymouth-render-chrome.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/plymouth-render-chrome.py "$@"

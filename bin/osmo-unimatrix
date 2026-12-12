@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-unimatrix - operator-tool-unimatrix: /opt/GSM/desktop/tools/unimatrix.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/unimatrix.py "$@"

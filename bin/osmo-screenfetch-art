@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-screenfetch-art - operator-tool-screenfetch-art: /opt/GSM/desktop/tools/screenfetch-art.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/screenfetch-art.py "$@"

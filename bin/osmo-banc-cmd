@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-banc-cmd - operator-tool-osmo-banc-cmd: /opt/GSM/scheduler/tools/osmo-banc-cmd.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/scheduler/tools/osmo-banc-cmd.sh "$@"

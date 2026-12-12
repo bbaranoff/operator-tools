@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-plymouth-installer - operator-tool-plymouth-installer: /opt/GSM/desktop/tools/plymouth-installer.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/desktop/tools/plymouth-installer.sh "$@"

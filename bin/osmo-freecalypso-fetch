@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-freecalypso-fetch - operator-tool-freecalypso-fetch: /opt/GSM/magnetite/tools/freecalypso-fetch.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/magnetite/tools/freecalypso-fetch.sh "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-hr-transcodeur - operator-tool-osmo-hr-transcodeur: /opt/GSM/gapk/tools/osmo-hr-transcodeur.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/gapk/tools/osmo-hr-transcodeur.py "$@"

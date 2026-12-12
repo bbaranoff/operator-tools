@@ -1,0 +1,16 @@
+# ELSEWHERE-GTK - by hand: what osmo-gtk runs that was not in osmo-operator's tools/ (carte.py does not
+# see it). Same format as ELSEWHERE: tool  module  package  path-in-the-module
+start.sh	scheduler	osmo-banc-scheduler	start.sh
+launch.sh	scheduler	osmo-banc-scheduler	launch.sh
+magnetite-c139.sh	magnetite	osmo-banc-magnetite	scripts/magnetite-c139.sh
+test-console.sh	ss7	osmo-banc-ss7	navigation/test-console.sh
+check_all.sh	ss7	osmo-banc-ss7	checks/check_all.sh
+global_check.sh	ss7	osmo-banc-ss7	checks/global_check.sh
+ss7_check.sh	ss7	osmo-banc-ss7	checks/ss7_check.sh
+wan_ss7_check.sh	ss7	osmo-banc-ss7	checks/wan_ss7_check.sh
+diag-interstp.sh	ss7	osmo-banc-ss7	checks/diag-interstp.sh
+diag-stp-operator.sh	ss7	osmo-banc-ss7	checks/diag-stp-operator.sh
+annuaire.sh	ss7	osmo-banc-ss7	checks/annuaire.sh
+operator_summary.sh	ss7	osmo-banc-ss7	checks/operator_summary.sh
+vty-debug-dump.sh	ss7	osmo-banc-ss7	checks/vty-debug-dump.sh
+addition.sh	addition	osmo-banc-addition	addition.sh

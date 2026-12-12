@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-drivers - operator-tool-osmo-drivers: /opt/GSM/addition/tools/osmo-drivers.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/addition/tools/osmo-drivers.sh "$@"

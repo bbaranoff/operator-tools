@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-demarrage-magnetite - operator-tool-osmo-demarrage-magnetite: /opt/GSM/magnetite/tools/osmo-demarrage-magnetite.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/magnetite/tools/osmo-demarrage-magnetite.sh "$@"

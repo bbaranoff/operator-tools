@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-gnome-extensions-install - operator-tool-gnome-extensions-install: /opt/GSM/desktop/tools/gnome-extensions-install.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/desktop/tools/gnome-extensions-install.sh "$@"

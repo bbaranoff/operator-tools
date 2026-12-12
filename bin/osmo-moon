@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-moon - operator-tool-osmo-moon: /opt/GSM/desktop/tools/osmo-moon.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/osmo-moon.py "$@"

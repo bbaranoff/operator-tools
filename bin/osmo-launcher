@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-launcher - operator-tool-osmo-launcher: /opt/GSM/desktop/tools/osmo-launcher.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/osmo-launcher.py "$@"

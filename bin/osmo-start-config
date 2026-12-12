@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-start-config - operator-tool-start-config: /opt/GSM/operator-tools/tools/start-config.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/operator-tools/tools/start-config.sh "$@"

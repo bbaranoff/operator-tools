@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-inscription - operator-tool-osmo-inscription: /opt/GSM/operator-tools/tools/osmo-inscription.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/operator-tools/tools/osmo-inscription.py "$@"

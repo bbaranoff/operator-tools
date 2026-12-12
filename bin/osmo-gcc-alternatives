@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-gcc-alternatives - operator-tool-osmo-gcc-alternatives: /opt/GSM/build/tools/osmo-gcc-alternatives.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/build/tools/osmo-gcc-alternatives.sh "$@"

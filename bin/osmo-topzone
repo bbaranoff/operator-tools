@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-topzone - operator-tool-osmo-topzone: /opt/GSM/desktop/tools/osmo-topzone.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/osmo-topzone.py "$@"

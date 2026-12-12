@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-ss7-check - operator-tool-ss7-check: /opt/GSM/ss7/checks/ss7_check.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/ss7/checks/ss7_check.sh "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-pmos-build - operator-tool-osmo-pmos-build: /opt/GSM/pmos/tools/osmo-pmos-build.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/pmos/tools/osmo-pmos-build.sh "$@"

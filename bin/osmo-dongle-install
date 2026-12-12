@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-dongle-install - operator-tool-osmo-dongle-install: /opt/GSM/dongle/tools/osmo-dongle-install.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/dongle/tools/osmo-dongle-install.sh "$@"

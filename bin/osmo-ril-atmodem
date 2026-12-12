@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-ril-atmodem - operator-tool-osmo-ril-atmodem: /opt/GSM/ofono/tools/osmo-ril-atmodem.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/ofono/tools/osmo-ril-atmodem.py "$@"

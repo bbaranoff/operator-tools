@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-info - operator-tool-osmo-info: /opt/GSM/desktop/tools/osmo-info (written by operator-tools/gen-debian.py)
+exec /opt/GSM/desktop/tools/osmo-info "$@"

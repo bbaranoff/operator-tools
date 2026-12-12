@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-fft-global - operator-tool-fft-global: /opt/GSM/fft/tools/fft_global.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/fft/tools/fft_global.sh "$@"

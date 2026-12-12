@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-extras-install - operator-tool-osmo-extras-install: /opt/GSM/addition/tools/osmo-extras-install.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/addition/tools/osmo-extras-install.sh "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-addition - operator-tool-addition: /opt/GSM/addition/addition.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/addition/addition.sh "$@"

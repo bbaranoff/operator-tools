@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-banc-args - operator-tool-osmo-banc-args: /opt/GSM/wan/tools/osmo-banc-args.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/wan/tools/osmo-banc-args.sh "$@"

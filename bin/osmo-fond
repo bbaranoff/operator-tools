@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-fond - operator-tool-osmo-fond: /opt/GSM/desktop/tools/osmo-fond.py (written by operator-tools/gen-debian.py)
+exec python3 /opt/GSM/desktop/tools/osmo-fond.py "$@"
