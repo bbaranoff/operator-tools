@@ -38,7 +38,7 @@ MAP = {
     "kconfiglib": [], "menuconfig": [], "guiconfig": [],
 }
 STDLIB = set(sys.stdlib_module_names)
-NOT_IN_PPA = {"osmo-banc-addition", "osmo-banc-calamares", "osmo-banc-pmos"}   # their debian/, not uploaded
+NOT_IN_PPA = {"osmo-banc-addition"}   # their debian/, not uploaded
 
 SANS_BIN = {"kconfig", "softsim"}   # folders
 OWN_BIN = {"osmo-gtk", "pmos"}       # they put their own commands in /usr/bin (debian/links): no second copy
