@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-claude - operator-tool-osmo-claude: /opt/GSM/desktop/tools/osmo-claude.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/desktop/tools/osmo-claude.sh "$@"

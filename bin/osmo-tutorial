@@ -1,0 +1,3 @@
+#!/bin/sh
+# osmo-tutorial - operator-tool-osmo-tutorial: /opt/GSM/desktop/tools/osmo-tutorial.sh (written by operator-tools/gen-debian.py)
+exec bash /opt/GSM/desktop/tools/osmo-tutorial.sh "$@"

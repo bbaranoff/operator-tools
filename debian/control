@@ -123,7 +123,9 @@ Depends: ${misc:Depends},
  operator-tool-diag-stp-operator,
  operator-tool-annuaire,
  operator-tool-operator-summary,
- operator-tool-vty-debug-dump
+ operator-tool-vty-debug-dump,
+ operator-tool-osmo-claude,
+ operator-tool-osmo-tutorial
 Recommends:
  operator-tool-osmo-drivers,
  operator-tool-osmo-extras-install,
@@ -700,35 +702,35 @@ Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos-build (in the module pmos)
  Selects the tool osmo-pmos-build, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos-build.sh.
- Its command: osmo-pmos-build (it runs the module's file); the tool itself comes with osmo-banc-pmos.
+ This package installs nothing itself; it depends on osmo-banc-pmos.
 
 Package: operator-tool-osmo-pmos-install
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos-install (in the module pmos)
  Selects the tool osmo-pmos-install, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos-install.sh.
- Its command: osmo-pmos-install (it runs the module's file); the tool itself comes with osmo-banc-pmos.
+ This package installs nothing itself; it depends on osmo-banc-pmos.
 
 Package: operator-tool-osmo-pmos-qemu
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos-qemu (in the module pmos)
  Selects the tool osmo-pmos-qemu, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos-qemu.sh.
- Its command: osmo-pmos-qemu (it runs the module's file); the tool itself comes with osmo-banc-pmos.
+ This package installs nothing itself; it depends on osmo-banc-pmos.
 
 Package: operator-tool-osmo-pmos-setup
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos-setup (in the module pmos)
  Selects the tool osmo-pmos-setup, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos-setup.sh.
- Its command: osmo-pmos-setup (it runs the module's file); the tool itself comes with osmo-banc-pmos.
+ This package installs nothing itself; it depends on osmo-banc-pmos.
 
 Package: operator-tool-osmo-pmos
 Architecture: all
 Depends: ${misc:Depends}, osmo-banc-pmos
 Description: GSM bench tool: osmo-pmos (in the module pmos)
  Selects the tool osmo-pmos, held by the module pmos: /opt/GSM/pmos/tools/osmo-pmos.sh.
- Its command: osmo-pmos (it runs the module's file); the tool itself comes with osmo-banc-pmos.
+ This package installs nothing itself; it depends on osmo-banc-pmos.
 
 Package: operator-tool-osmo-ril-atmodem
 Architecture: all
@@ -1030,3 +1032,17 @@ Depends: ${misc:Depends}, osmo-banc-addition
 Description: GSM bench tool: addition (in the module addition)
  Selects the tool addition, held by the module addition: /opt/GSM/addition/addition.sh.
  Its command: osmo-addition (it runs the module's file); the tool itself comes with osmo-banc-addition.
+
+Package: operator-tool-osmo-claude
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-desktop
+Description: GSM bench tool: osmo-claude (in the module desktop)
+ Selects the tool osmo-claude, held by the module desktop: /opt/GSM/desktop/tools/osmo-claude.sh.
+ Its command: osmo-claude (it runs the module's file); the tool itself comes with osmo-banc-desktop.
+
+Package: operator-tool-osmo-tutorial
+Architecture: all
+Depends: ${misc:Depends}, osmo-banc-desktop
+Description: GSM bench tool: osmo-tutorial (in the module desktop)
+ Selects the tool osmo-tutorial, held by the module desktop: /opt/GSM/desktop/tools/osmo-tutorial.sh.
+ Its command: osmo-tutorial (it runs the module's file); the tool itself comes with osmo-banc-desktop.

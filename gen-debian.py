@@ -9,9 +9,10 @@ without .py/.sh/.exp, '_' -> '-'). A .conf file goes with the tool of the same s
     depends on the module's package (osmo-banc-<module>, osmo-gtk), where the tool is.
 Every tool is also a command in /usr/bin (bin/<name>, written here: a two-line script that runs the
 tool where it is, so that it still finds its neighbours): osmo-<name>, or <name> when it already says
-osmo. Not for: a .conf, a folder (kconfig, softsim), a library (_mode.sh), a tool of osmo-gtk (osmo-gtk
-puts its own commands in /usr/bin). ELSEWHERE-GTK (by hand): what osmo-gtk runs besides the tools of
-osmo-operator (the checks of ss7, start.sh, launch.sh ...), packaged the same way.
+osmo. Not for: a .conf, a folder (kconfig, softsim), a library (_mode.sh), a tool of osmo-gtk or pmos (they
+put their own commands in /usr/bin). ELSEWHERE-GTK (by hand): what osmo-gtk runs besides the tools of
+osmo-operator (the checks of ss7, start.sh, launch.sh ...), and the commands the launchers of the
+modules run that were heredocs in osmo-operator (osmo-claude, osmo-tutorial), packaged the same way.
 The metapackage operator-tools wants all of them (Depends; Recommends for the tools whose
 module is not in the PPA: NOT_IN_PPA below); operator-full selects them one by one.
 
@@ -40,6 +41,7 @@ STDLIB = set(sys.stdlib_module_names)
 NOT_IN_PPA = {"osmo-banc-addition", "osmo-banc-calamares", "osmo-banc-pmos"}   # their debian/, not uploaded
 
 SANS_BIN = {"kconfig", "softsim"}   # folders
+OWN_BIN = {"osmo-gtk", "pmos"}       # they put their own commands in /usr/bin (debian/links): no second copy
 INTERP = {".py": "python3 ", ".sh": "bash ", ".exp": "expect "}
 
 def pkg(entry):
@@ -48,7 +50,7 @@ def pkg(entry):
 
 def commande(entry, module=None):
     """The name in /usr/bin, or None (see the docstring)."""
-    if entry.endswith(".conf") or entry.startswith("_") or entry in SANS_BIN or module == "osmo-gtk":
+    if entry.endswith(".conf") or entry.startswith("_") or entry in SANS_BIN or module in OWN_BIN:
         return None
     n = re.sub(r"\.(py|sh|exp)$", "", entry).lower().replace("_", "-")
     return n if "osmo" in n else "osmo-" + n

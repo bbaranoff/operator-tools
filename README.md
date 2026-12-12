@@ -14,11 +14,14 @@ wants them all. `operator-full tools` lists them and selects them one by one.
 - **Every tool is a command in `/usr/bin`**: `osmo-<name>` (or `<name>` when it already says osmo:
   `osmo-panel`, `conky-osmo-status`), a two-line launcher in `bin/` that runs the tool where it is
   (`exec bash /opt/GSM/<module>/<path> "$@"`), so it still finds its neighbours. Not for a folder
-  (`kconfig`, `softsim`), a `.conf`, a library (`_mode.sh`), nor osmo-gtk's own tools (osmo-gtk puts
-  them in `/usr/bin` itself).
+  (`kconfig`, `softsim`), a `.conf`, a library (`_mode.sh`), nor the tools of osmo-gtk and pmos (they put
+  their commands in `/usr/bin` themselves: `operator-tool-osmo-pmos` only selects `osmo-banc-pmos`, no second
+  `/usr/bin/osmo-pmos`).
 - **What the osmo-gtk window runs is here too** (`ELSEWHERE-GTK`, by hand: it was not in osmo-operator's
   `tools/`): the checks of `ss7` (`osmo-global-check`, `osmo-check-all`, `osmo-ss7-check` ...),
-  `osmo-start` and `osmo-launch` (scheduler), `osmo-magnetite-c139`, `osmo-test-console`, `osmo-addition`.
+  `osmo-start` and `osmo-launch` (scheduler), `osmo-magnetite-c139`, `osmo-test-console`, `osmo-addition`;
+  and what the launchers of the desktop module run (`osmo-claude`, `osmo-tutorial`: heredocs of osmo-operator's ISO
+  before).
   osmo-gtk takes a tool from its command first. `operator-full` depends on `operator-tools`: the full
   bench, and its ISO, have them all.
 

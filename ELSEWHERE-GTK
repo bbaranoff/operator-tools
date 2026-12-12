@@ -14,3 +14,7 @@ annuaire.sh	ss7	osmo-banc-ss7	checks/annuaire.sh
 operator_summary.sh	ss7	osmo-banc-ss7	checks/operator_summary.sh
 vty-debug-dump.sh	ss7	osmo-banc-ss7	checks/vty-debug-dump.sh
 addition.sh	addition	osmo-banc-addition	addition.sh
+# the commands of the desktop module's launchers (claude.desktop, osmo-tutorial.desktop): heredocs of
+# osmo-operator's iso_modules/85-installeur-bureau.sh (osmo-claude-anim, osmo-tutorial) before
+osmo-claude.sh	desktop	osmo-banc-desktop	tools/osmo-claude.sh
+osmo-tutorial.sh	desktop	osmo-banc-desktop	tools/osmo-tutorial.sh

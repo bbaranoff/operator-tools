@@ -1,3 +1,0 @@
-#!/bin/sh
-# osmo-pmos-qemu - operator-tool-osmo-pmos-qemu: /opt/GSM/pmos/tools/osmo-pmos-qemu.sh (written by operator-tools/gen-debian.py)
-exec bash /opt/GSM/pmos/tools/osmo-pmos-qemu.sh "$@"

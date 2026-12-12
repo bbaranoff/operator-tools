@@ -1,3 +1,0 @@
-#!/bin/sh
-# osmo-pmos-install - operator-tool-osmo-pmos-install: /opt/GSM/pmos/tools/osmo-pmos-install.sh (written by operator-tools/gen-debian.py)
-exec bash /opt/GSM/pmos/tools/osmo-pmos-install.sh "$@"
