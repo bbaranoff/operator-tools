@@ -25,7 +25,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ETAT = os.environ.get("INSCRIPTION_ETAT", "/var/lib/osmo-inscription/etat.json")
 AST = os.environ.get("INSCRIPTION_ASTERISK", "/etc/asterisk")
 PREMIER, DERNIER = 3000, 3999
-SMS_GSM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts", "sms-sip-vers-gsm.py")
+# The relay of the SMS of the registered phones. It is a script of the operator module, installed
+# in /etc/osmocom with the configurations: the package of this tool does not carry it, and a path
+# beside this file pointed at nothing (every SMS of a smartphone was lost in the dialplan).
+SMS_GSM = next((f for f in (os.environ.get("INSCRIPTION_SMS_GSM") or "",
+                            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts", "sms-sip-vers-gsm.py"),
+                            "/etc/osmocom/sms-sip-vers-gsm.py", "/opt/GSM/operator/scripts/sms-sip-vers-gsm.py")
+                if f and os.path.isfile(f)), "/etc/osmocom/sms-sip-vers-gsm.py")
 VERROU = threading.Lock()
 
 
@@ -136,6 +142,7 @@ exten => _[+0-9].,1,MobileStatus(%(m)s,ETAT_MOBILE)
 [internal]
 exten => _3XXX,1,NoOp(=== INTERNE -> INSCRIT ${EXTEN} - CallerID: ${CALLERID(all)} ===)
  same => n,Dial(PJSIP/${EXTEN},30,rT)
+ same => n,GotoIf($["${DIALSTATUS}" = "CHANUNAVAIL"]?inscrits_ailleurs,${EXTEN},1)
  same => n,Hangup()
 exten => _77X.,1,NoOp(=== POSTE INTERNE -> SMARTPHONE BT (77): ${EXTEN:2} ===)
  same => n,MobileStatus(%(m)s,ETAT_MOBILE)
@@ -169,8 +176,15 @@ exten => s,1,NoOp(=== APPEL RECU PAR LA SIM : ${CALLERID(all)} ===)
 [inscrits]
 """ + fermeture + """exten => _3XXX,1,NoOp(=== INSCRIT -> INSCRIT ${EXTEN} - CallerID: ${CALLERID(all)} ===)
  same => n,Dial(PJSIP/${EXTEN},30,rT)
+ same => n,GotoIf($["${DIALSTATUS}" = "CHANUNAVAIL"]?inscrits_ailleurs,${EXTEN},1)
  same => n,Hangup()
 include => internal
+
+; Un 3XXX qui n est pas (ou plus) sur ce noeud : le maillage WAN
+; (setup-wan-mesh.sh) le cherche sur les autres noeuds, par son _3XXX plus
+; precis dans ce meme contexte. Sans maillage, il ne reste que ce refus.
+[inscrits_ailleurs]
+exten => _X.,1,Hangup(1)
 
 ; Les appels venant du GSM (osmo-sip-connector) vers un inscrit : _3XXX est
 ; plus precis que le _X. (routage inter-operateurs) de [gsm_in], il passe
@@ -178,6 +192,7 @@ include => internal
 [gsm_in]
 exten => _3XXX,1,NoOp(=== GSM -> INSCRIT ${EXTEN} - CallerID: ${CALLERID(all)} ===)
  same => n,Dial(PJSIP/${EXTEN},30,rT)
+ same => n,GotoIf($["${DIALSTATUS}" = "CHANUNAVAIL"]?inscrits_ailleurs,${EXTEN},1)
  same => n,Hangup()
 exten => _77X.,1,NoOp(=== GSM -> SMARTPHONE BT (77): ${EXTEN:2} - CallerID: ${CALLERID(all)} ===)
  same => n,MobileStatus(""" + mobile + """,ETAT_MOBILE)
@@ -185,6 +200,14 @@ exten => _77X.,1,NoOp(=== GSM -> SMARTPHONE BT (77): ${EXTEN:2} - CallerID: ${CA
  same => n,NoOp(=== SMARTPHONE BT indisponible (${ETAT_MOBILE}) ===)
  same => n,Congestion()
  same => n(ok),Dial(Mobile/""" + mobile + """/${EXTEN:2},60,rT)
+ same => n,Hangup()
+
+; Les appels venant d un autre noeud (tunnel, [wan_in]) vers un inscrit : sans
+; cette regle ils prennent le _X. de [wan_in], puis [interop_out] qui ne
+; connait pas les 3XXX : occupation. Asterisk fusionne les deux [wan_in].
+[wan_in]
+exten => _3XXX,1,NoOp(=== WAN IN -> INSCRIT ${EXTEN} - CallerID: ${CALLERID(all)} ===)
+ same => n,Dial(PJSIP/${EXTEN},30,rT)
  same => n,Hangup()
 
 """ + fermeture_fin + """
@@ -511,22 +534,16 @@ def bt_etat():
             "fenetre": reste, "message": BT["message"] or ("Bluetooth indisponible" if not disponible else "")}
 
 
-def bt_configurer(mac, nom):
-    """Fait d un telephone appaire LA ligne du banc. -> message"""
-    a = bt_adaptateur()
-    _sh("hciconfig", "hci0", "voice", "0x0060")
-    _sh("bluetoothctl", "trust", mac)
-    if "0000111f" not in _sh("bluetoothctl", "info", mac).lower():
-        return "%s est associe, mais n offre pas le mains-libres (pas un telephone ?)" % nom
-    _sh("asterisk", "-rx", "module load chan_mobile.so")
-    port = None
-    for l in _sh("asterisk", "-rx", "mobile search", timeout=60).splitlines():
-        if l.startswith(mac):
-            c = l.split()
-            if c[-1].isdigit():
-                port = c[-1]
-    if not port:
-        return "%s est associe, mais son canal mains-libres est introuvable (Bluetooth du telephone allume ?)" % nom
+def bt_module():
+    """chan_mobile tourne-t-il dans Asterisk ? None : le module n est pas installe."""
+    for l in _sh("asterisk", "-rx", "module show like chan_mobile").splitlines():
+        if l.startswith("chan_mobile"):
+            return "Not Running" not in l
+    return None
+
+
+def bt_conf(adaptateur, tel=""):
+    """Ecrit chan_mobile.conf : l adaptateur du noeud, et la ligne (tel) si elle est connue."""
     with open(os.path.join(AST, "chan_mobile.conf"), "w") as f:
         f.write("""; chan_mobile.conf - ecrit par osmo-inscription.py (onglet Proxy des applis)
 ; Le smartphone comme ligne du banc, par Bluetooth (mains-libres).
@@ -536,7 +553,44 @@ interval=30
 [adapter]
 id=pc
 address=%s
+%s""" % (adaptateur, tel))
 
+
+def bt_charger():
+    _sh("asterisk", "-rx", "module unload chan_mobile.so")
+    time.sleep(1)
+    _sh("asterisk", "-rx", "module load chan_mobile.so")
+
+
+def bt_configurer(mac, nom):
+    """Fait d un telephone appaire LA ligne du banc. -> message"""
+    a = bt_adaptateur()
+    _sh("hciconfig", "hci0", "voice", "0x0060")
+    _sh("bluetoothctl", "trust", mac)
+    if "0000111f" not in _sh("bluetoothctl", "info", mac).lower():
+        return "%s est associe, mais n offre pas le mains-libres (pas un telephone ?)" % nom
+    _sh("asterisk", "-rx", "module load chan_mobile.so")
+    # chan_mobile refuse de se charger si son fichier nomme un adaptateur absent
+    # (celui d exemple du paquet : « blue », « dlink ») ; or il faut le module
+    # pour chercher le canal du telephone. D abord l adaptateur du noeud seul.
+    if bt_module() is False:
+        bt_conf(a["adresse"])
+        bt_charger()
+    etat = bt_module()
+    if etat is None:
+        return ("%s est associe, mais Asterisk n a pas son module Bluetooth (chan_mobile.so) : "
+                "apt install asterisk-mobile sur le noeud" % nom)
+    if not etat:
+        return "%s est associe, mais le module Bluetooth d Asterisk ne demarre pas (journal d Asterisk)" % nom
+    port = None
+    for l in _sh("asterisk", "-rx", "mobile search", timeout=60).splitlines():
+        if l.startswith(mac):
+            c = l.split()
+            if c[-1].isdigit():
+                port = c[-1]
+    if not port:
+        return "%s est associe, mais son canal mains-libres est introuvable (Bluetooth du telephone allume ?)" % nom
+    bt_conf(a["adresse"], """
 ; %s
 [smartphone]
 address=%s
@@ -544,10 +598,8 @@ port=%s
 context=smartphone_in
 adapter=pc
 group=1
-""" % (a["adresse"], nom, mac, port))
-    _sh("asterisk", "-rx", "module unload chan_mobile.so")
-    time.sleep(1)
-    _sh("asterisk", "-rx", "module load chan_mobile.so")
+""" % (nom, mac, port))
+    bt_charger()
     with VERROU:
         ecrire_asterisk(charger())
     return "%s est la ligne du banc (canal %s)" % (nom, port)
