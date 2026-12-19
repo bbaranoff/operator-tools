@@ -562,9 +562,45 @@ def bt_charger():
     _sh("asterisk", "-rx", "module load chan_mobile.so")
 
 
+WP_LUA = "/etc/wireplumber/bluetooth.lua.d/60-osmo-banc.lua"            # WirePlumber 0.4
+WP_CONF = "/etc/wireplumber/wireplumber.conf.d/60-osmo-banc.conf"        # WirePlumber 0.5
+
+
+def bt_liberer_mains_libres():
+    """Le son du bureau (PipeWire/WirePlumber) prend le mains-libres de tout telephone appaire :
+    le telephone n en accorde qu un, et Asterisk (chan_mobile) se fait refuser le sien - la ligne
+    monte puis tombe. On le lui retire sur ce noeud (la musique en Bluetooth, A2DP, reste) et on
+    relance WirePlumber dans les sessions ouvertes. Fait une fois : le fichier reste."""
+    if os.path.exists(WP_LUA) or os.path.exists(WP_CONF) or not _sh("sh", "-c", "command -v wireplumber"):
+        return
+    try:
+        for chemin, texte in (
+                (WP_LUA, '-- osmo-inscription : le mains-libres Bluetooth est a Asterisk (chan_mobile), pas au son du bureau\n'
+                         'bluez_monitor.properties["bluez5.hfphsp-backend"] = "none"\n'),
+                (WP_CONF, '# osmo-inscription : le mains-libres Bluetooth est a Asterisk (chan_mobile), pas au son du bureau\n'
+                          'monitor.bluez.properties = {\n  bluez5.hfphsp-backend = "none"\n}\n')):
+            os.makedirs(os.path.dirname(chemin), exist_ok=True)
+            with open(chemin, "w") as f:
+                f.write(texte)
+    except OSError as e:
+        sys.stderr.write("bluetooth : WirePlumber garde le mains-libres (%s)\n" % e)
+        return
+    for l in _sh("loginctl", "list-users", "--no-legend").splitlines():
+        c = l.split()
+        if len(c) >= 2:
+            _sh("systemctl", "--user", "--machine=%s@.host" % c[1], "try-restart", "wireplumber.service")
+    sys.stderr.write("bluetooth : mains-libres retire a WirePlumber, laisse a Asterisk\n")
+    time.sleep(3)
+
+
+def bt_mains_libres(mac):
+    return "0000111f" in _sh("bluetoothctl", "info", mac).lower()
+
+
 def bt_configurer(mac, nom):
     """Fait d un telephone appaire LA ligne du banc. -> message"""
     a = bt_adaptateur()
+    bt_liberer_mains_libres()
     _sh("hciconfig", "hci0", "voice", "0x0060")
     _sh("bluetoothctl", "trust", mac)
     if "0000111f" not in _sh("bluetoothctl", "info", mac).lower():
@@ -610,6 +646,19 @@ def bt_fenetre():
     avant = {d["adresse"] for d in bt_appaires()}
     _sh("rfkill", "unblock", "bluetooth")
     _sh("bluetoothctl", "power", "on")
+    # Un telephone DEJA appaire et pas de ligne : on la fait avec lui, tout de suite. Avant, on
+    # n attendait qu un NOUVEL appairage - 3 min pour rien, puis « aucun telephone ne s est associe ».
+    # Il n est pas la (ou n a plus le noeud) : la fenetre s ouvre quand meme, pour un autre.
+    if not (bt_ligne() or {}).get("connecte"):
+        for d in bt_appaires():
+            if bt_mains_libres(d["adresse"]):
+                BT["message"] = "%s est deja associe, mise en place de la ligne..." % d["nom"]
+                BT["message"] = bt_configurer(d["adresse"], d["nom"])
+                sys.stderr.write("bluetooth : %s\n" % BT["message"])
+                if "est la ligne du banc" in BT["message"]:
+                    BT["fin"] = 0
+                    return
+                break
     try:
         p = subprocess.Popen(["bluetoothctl"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL, text=True)
