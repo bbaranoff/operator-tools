@@ -17,6 +17,8 @@ override_dh_fixperms:
 
 # [2026-12-11] osmo-inscription.service (operator-tool-osmo-inscription): installed, never enabled
 # nor started at install - it listens on every interface; osmo-gtk starts it on request.
+# [2026-12-19] no --no-start: with it an upgrade stopped the service and never started it again, even
+# enabled by hand. deb-systemd-invoke starts/restarts only an ENABLED unit: a fresh install stays stopped.
 override_dh_installsystemd:
 	dh_installsystemd
-	dh_installsystemd -poperator-tool-osmo-inscription --name=osmo-inscription --no-enable --no-start
+	dh_installsystemd -poperator-tool-osmo-inscription --name=osmo-inscription --no-enable
